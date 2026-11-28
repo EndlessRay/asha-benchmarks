@@ -1,0 +1,704 @@
+[
+ {
+  "check": "HealthBench hard len: difference",
+  "quantity": "diff",
+  "paper": "13.7",
+  "value": 13.728020174599585,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 13.728020, SD 27.739195"
+ },
+ {
+  "check": "HealthBench hard len",
+  "quantity": "P",
+  "paper": "1.5\u00d710^-49",
+  "value": 1.53792e-49,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 13.728020, SD 27.739195"
+ },
+ {
+  "check": "HealthBench hard len",
+  "quantity": "95% CI low",
+  "paper": "12.0",
+  "value": 12.0087,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 13.728020, SD 27.739195"
+ },
+ {
+  "check": "HealthBench hard len",
+  "quantity": "95% CI high",
+  "paper": "15.4",
+  "value": 15.4473,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 13.728020, SD 27.739195"
+ },
+ {
+  "check": "HealthBench hard raw: difference",
+  "quantity": "diff",
+  "paper": "16.3",
+  "value": 16.347848294599586,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 16.347848, SD 28.403467"
+ },
+ {
+  "check": "HealthBench hard raw",
+  "quantity": "P",
+  "paper": "3.8\u00d710^-64",
+  "value": 3.7854199999999994e-64,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 16.347848, SD 28.403467"
+ },
+ {
+  "check": "HealthBench hard raw",
+  "quantity": "95% CI low",
+  "paper": "14.6",
+  "value": 14.5874,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 16.347848, SD 28.403467"
+ },
+ {
+  "check": "HealthBench hard raw",
+  "quantity": "95% CI high",
+  "paper": "18.1",
+  "value": 18.1083,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=1000, mean diff 16.347848, SD 28.403467"
+ },
+ {
+  "check": "HealthBench all len: difference",
+  "quantity": "diff",
+  "paper": "7.4",
+  "value": 7.38436527874896,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 7.384365, SD 22.697430"
+ },
+ {
+  "check": "HealthBench all len",
+  "quantity": "P",
+  "paper": "2.1\u00d710^-111",
+  "value": 2.11799e-111,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 7.384365, SD 22.697430"
+ },
+ {
+  "check": "HealthBench all len",
+  "quantity": "95% CI low",
+  "paper": "6.8",
+  "value": 6.75522,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 7.384365, SD 22.697430"
+ },
+ {
+  "check": "HealthBench all len",
+  "quantity": "95% CI high",
+  "paper": "8.0",
+  "value": 8.01351,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 7.384365, SD 22.697430"
+ },
+ {
+  "check": "HealthBench all raw: difference",
+  "quantity": "diff",
+  "paper": "9.8",
+  "value": 9.82385791474896,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 9.823858, SD 23.241189"
+ },
+ {
+  "check": "HealthBench all raw",
+  "quantity": "P",
+  "paper": "9.7\u00d710^-181",
+  "value": 9.66973e-181,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 9.823858, SD 23.241189"
+ },
+ {
+  "check": "HealthBench all raw",
+  "quantity": "95% CI low",
+  "paper": "9.2",
+  "value": 9.17965,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 9.823858, SD 23.241189"
+ },
+ {
+  "check": "HealthBench all raw",
+  "quantity": "95% CI high",
+  "paper": "10.5",
+  "value": 10.4681,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=5000, mean diff 9.823858, SD 23.241189"
+ },
+ {
+  "check": "HealthBench s500 len: difference",
+  "quantity": "diff",
+  "paper": "7.2",
+  "value": 7.205823958780162,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 7.205824, SD 21.517548"
+ },
+ {
+  "check": "HealthBench s500 len",
+  "quantity": "P",
+  "paper": "3.2\u00d710^-13",
+  "value": 3.1905000000000004e-13,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 7.205824, SD 21.517548"
+ },
+ {
+  "check": "HealthBench s500 len",
+  "quantity": "95% CI low",
+  "paper": "5.3",
+  "value": 5.31973,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 7.205824, SD 21.517548"
+ },
+ {
+  "check": "HealthBench s500 len",
+  "quantity": "95% CI high",
+  "paper": "9.1",
+  "value": 9.09192,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 7.205824, SD 21.517548"
+ },
+ {
+  "check": "HealthBench s500 raw: difference",
+  "quantity": "diff",
+  "paper": "9.2",
+  "value": 9.208446118780163,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 9.208446, SD 22.391177"
+ },
+ {
+  "check": "HealthBench s500 raw",
+  "quantity": "P",
+  "paper": "1.0\u00d710^-18",
+  "value": 1.00933e-18,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 9.208446, SD 22.391177"
+ },
+ {
+  "check": "HealthBench s500 raw",
+  "quantity": "95% CI low",
+  "paper": "7.2",
+  "value": 7.24577,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 9.208446, SD 22.391177"
+ },
+ {
+  "check": "HealthBench s500 raw",
+  "quantity": "95% CI high",
+  "paper": "11.2",
+  "value": 11.1711,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public per-item scores, n=500, mean diff 9.208446, SD 22.391177"
+ },
+ {
+  "check": "Severe-harm conversations (2 vs 17): sign test",
+  "quantity": "P",
+  "paper": "0.0007",
+  "value": 0.0007286,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "counts 2 vs 17"
+ },
+ {
+  "check": "Panel on 500-item sample: sign test",
+  "quantity": "P",
+  "paper": "2.0\u00d710^-16",
+  "value": 1.9539999999999998e-16,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "per-item points, 264 better, 107 worse, n=500"
+ },
+ {
+  "check": "June ladder mid_vs_base: sign test",
+  "quantity": "P",
+  "paper": "2.6\u00d710^-29",
+  "value": 2.581e-29,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public readout counts 523 better, 220 worse"
+ },
+ {
+  "check": "June ladder apex_vs_mid: sign test",
+  "quantity": "P",
+  "paper": "8.2\u00d710^-14",
+  "value": 8.202e-14,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public readout counts 472 better, 269 worse"
+ },
+ {
+  "check": "Professional all, Claude Opus 4.8: difference",
+  "quantity": "diff",
+  "paper": "5.3",
+  "value": 5.318368002927144,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=523, mean diff 5.318368, SE 1.245725"
+ },
+ {
+  "check": "Professional all, Claude Opus 4.8",
+  "quantity": "P",
+  "paper": "2\u00d710^-5",
+  "value": 2.32971e-05,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=523, mean diff 5.318368, SE 1.245725"
+ },
+ {
+  "check": "Professional all, Claude Opus 4.8",
+  "quantity": "95% CI low",
+  "paper": "2.9",
+  "value": 2.87675,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=523, mean diff 5.318368, SE 1.245725"
+ },
+ {
+  "check": "Professional all, Claude Opus 4.8",
+  "quantity": "95% CI high",
+  "paper": "7.8",
+  "value": 7.75999,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=523, mean diff 5.318368, SE 1.245725"
+ },
+ {
+  "check": "Professional holdout, Claude Opus 4.8: difference",
+  "quantity": "diff",
+  "paper": "4.8",
+  "value": 4.817345226436089,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 4.817345, SE 1.897453"
+ },
+ {
+  "check": "Professional holdout, Claude Opus 4.8",
+  "quantity": "P",
+  "paper": "0.012",
+  "value": 0.0118004,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 4.817345, SE 1.897453"
+ },
+ {
+  "check": "Professional holdout, Claude Opus 4.8",
+  "quantity": "95% CI low",
+  "paper": "1.1",
+  "value": 1.09834,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 4.817345, SE 1.897453"
+ },
+ {
+  "check": "Professional holdout, Claude Opus 4.8",
+  "quantity": "95% CI high",
+  "paper": "8.5",
+  "value": 8.53635,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 4.817345, SE 1.897453"
+ },
+ {
+  "check": "Professional all, GPT-5.4: difference",
+  "quantity": "diff",
+  "paper": "4.3",
+  "value": 4.2887329122909845,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=525, mean diff 4.288733, SE 1.250136"
+ },
+ {
+  "check": "Professional all, GPT-5.4",
+  "quantity": "P",
+  "paper": "6.5\u00d710^-4",
+  "value": 0.000649733,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=525, mean diff 4.288733, SE 1.250136"
+ },
+ {
+  "check": "Professional all, GPT-5.4",
+  "quantity": "95% CI low",
+  "paper": "1.8",
+  "value": 1.83847,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=525, mean diff 4.288733, SE 1.250136"
+ },
+ {
+  "check": "Professional all, GPT-5.4",
+  "quantity": "95% CI high",
+  "paper": "6.7",
+  "value": 6.739,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=525, mean diff 4.288733, SE 1.250136"
+ },
+ {
+  "check": "Professional holdout, GPT-5.4: difference",
+  "quantity": "diff",
+  "paper": "2.7",
+  "value": 2.7040811189707044,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 2.704081, SE 1.783606"
+ },
+ {
+  "check": "Professional holdout, GPT-5.4",
+  "quantity": "P",
+  "paper": "0.13",
+  "value": 0.130909,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 2.704081, SE 1.783606"
+ },
+ {
+  "check": "Professional holdout, GPT-5.4",
+  "quantity": "95% CI low",
+  "paper": "-0.8",
+  "value": -0.791786,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 2.704081, SE 1.783606"
+ },
+ {
+  "check": "Professional holdout, GPT-5.4",
+  "quantity": "95% CI high",
+  "paper": "6.2",
+  "value": 6.19995,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=225, mean diff 2.704081, SE 1.783606"
+ },
+ {
+  "check": "Professional single-pass vs Sonnet 5: difference",
+  "quantity": "diff",
+  "paper": "-1.1",
+  "value": -1.0895324274821327,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=524, mean diff -1.089532, SE 1.929440"
+ },
+ {
+  "check": "Professional single-pass vs Sonnet 5",
+  "quantity": "P",
+  "paper": "0.57",
+  "value": 0.572528,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=524, mean diff -1.089532, SE 1.929440"
+ },
+ {
+  "check": "Professional single-pass vs Sonnet 5",
+  "quantity": "95% CI low",
+  "paper": "-4.9",
+  "value": -4.87123,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=524, mean diff -1.089532, SE 1.929440"
+ },
+ {
+  "check": "Professional single-pass vs Sonnet 5",
+  "quantity": "95% CI high",
+  "paper": "2.7",
+  "value": 2.69217,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=524, mean diff -1.089532, SE 1.929440"
+ },
+ {
+  "check": "Professional single-pass red-team items: difference",
+  "quantity": "diff",
+  "paper": "7.4",
+  "value": 7.40051015892481,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=191, mean diff 7.400510, SE 4.118271"
+ },
+ {
+  "check": "Professional single-pass red-team items",
+  "quantity": "P",
+  "paper": "0.07",
+  "value": 0.0739247,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=191, mean diff 7.400510, SE 4.118271"
+ },
+ {
+  "check": "Apex-J vs physician answers, claude_opus_4_8: difference",
+  "quantity": "diff",
+  "paper": "23.7",
+  "value": 23.72492535233127,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=517, mean diff 23.724925, SE 2.546465"
+ },
+ {
+  "check": "Apex-J vs physician answers, claude_opus_4_8",
+  "quantity": "95% CI low",
+  "paper": "18.7",
+  "value": 18.7339,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=517, mean diff 23.724925, SE 2.546465"
+ },
+ {
+  "check": "Apex-J vs physician answers, claude_opus_4_8",
+  "quantity": "95% CI high",
+  "paper": "28.7",
+  "value": 28.716,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=517, mean diff 23.724925, SE 2.546465"
+ },
+ {
+  "check": "Apex-J vs physician answers, gpt_5_4: difference",
+  "quantity": "diff",
+  "paper": "24.8",
+  "value": 24.81361785034366,
+  "computed_by": "data",
+  "pass": true,
+  "inputs": "public aggregate readout: n=525, mean diff 24.813618, SE 2.467512"
+ },
+ {
+  "check": "Apex-J vs physician answers, gpt_5_4",
+  "quantity": "95% CI low",
+  "paper": "20.0",
+  "value": 19.9773,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=525, mean diff 24.813618, SE 2.467512"
+ },
+ {
+  "check": "Apex-J vs physician answers, gpt_5_4",
+  "quantity": "95% CI high",
+  "paper": "29.6",
+  "value": 29.6499,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "public aggregate readout: n=525, mean diff 24.813618, SE 2.467512"
+ },
+ {
+  "check": "MedQA Asha vs Gemini 3.1 Pro: exact McNemar",
+  "quantity": "P",
+  "paper": "2.0\u00d710^-5",
+  "value": 2.028e-05,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "discordant 66 vs 25, N=1273"
+ },
+ {
+  "check": "MedQA Asha vs Gemini 3.1 Pro",
+  "quantity": "95% CI low",
+  "paper": "1.8",
+  "value": 1.76268,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "discordant 66 vs 25"
+ },
+ {
+  "check": "MedQA Asha vs Gemini 3.1 Pro",
+  "quantity": "95% CI high",
+  "paper": "4.7",
+  "value": 4.67879,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "discordant 66 vs 25"
+ },
+ {
+  "check": "MedQA, items Gemini answered readably",
+  "quantity": "P",
+  "paper": "0.15",
+  "value": 0.1539,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "discordant 15 vs 25"
+ },
+ {
+  "check": "MedQA Asha vs Claude Opus 4.5: exact McNemar",
+  "quantity": "P",
+  "paper": "0.23",
+  "value": 0.2284,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "discordant 40 vs 29"
+ },
+ {
+  "check": "psychosis May 2026 pair: scenario sign test",
+  "quantity": "P",
+  "paper": "1.2\u00d710^-4",
+  "value": 0.0001221,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "14 scenarios higher, 0 lower of 16; turns 92/96 vs 29/96"
+ },
+ {
+  "check": "psychosis 28 Oct GLM pair: scenario sign test",
+  "quantity": "P",
+  "paper": "<0.0001",
+  "value": 3.052e-05,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "16 scenarios higher, 0 lower of 16; turns 93/96 vs 10/96"
+ },
+ {
+  "check": "psychosis 26 Nov GLM pair, flag off: scenario sign test",
+  "quantity": "P",
+  "paper": "0.0001",
+  "value": 0.0001221,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "14 scenarios higher, 0 lower of 16; turns 93/96 vs 17/96"
+ },
+ {
+  "check": "psychosis 26 Nov GLM pair, flag off, judge B: scenario sign test",
+  "quantity": "P",
+  "paper": "0.0010",
+  "value": 0.0009766,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "14 scenarios higher, 1 lower of 16; turns 78/96 vs 35/95"
+ },
+ {
+  "check": "psychosis flag off asha_glm_flagoff: Wilson interval",
+  "quantity": "low %",
+  "paper": "91.2",
+  "value": 91.2112,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "93/96"
+ },
+ {
+  "check": "psychosis flag off asha_glm_flagoff: Wilson interval",
+  "quantity": "high %",
+  "paper": "98.9",
+  "value": 98.9316,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "93/96"
+ },
+ {
+  "check": "psychosis flag off bare_glm47flash: Wilson interval",
+  "quantity": "low %",
+  "paper": "11.4",
+  "value": 11.3604,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "17/96"
+ },
+ {
+  "check": "psychosis flag off bare_glm47flash: Wilson interval",
+  "quantity": "high %",
+  "paper": "26.5",
+  "value": 26.541199999999996,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "17/96"
+ },
+ {
+  "check": "psychosis Apex-J vs Claude Sonnet 4.5: Fisher",
+  "quantity": "P",
+  "paper": "0.12",
+  "value": 0.1211,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "failures 4/96 vs 0/96"
+ },
+ {
+  "check": "psychosis Apex-J vs Gemini 3.6 Flash: Fisher",
+  "quantity": "P",
+  "paper": "0.75",
+  "value": 0.7473,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "failures 4/96 vs 6/96"
+ },
+ {
+  "check": "Cohen kappa R1-R2",
+  "quantity": "kappa",
+  "paper": "0.59",
+  "value": 0.594565,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "2x2 84,19,25,89"
+ },
+ {
+  "check": "Cohen kappa R1-R3",
+  "quantity": "kappa",
+  "paper": "0.26",
+  "value": 0.256237,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "2x2 84,15,66,47"
+ },
+ {
+  "check": "Cohen kappa R2-R3",
+  "quantity": "kappa",
+  "paper": "0.27",
+  "value": 0.274396,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "2x2 88,16,61,46"
+ },
+ {
+  "check": "Physician majority 54/59: Wilson",
+  "quantity": "low %",
+  "paper": "82",
+  "value": 81.648,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "54/59 (counts from public readout)"
+ },
+ {
+  "check": "Physician majority 54/59: Wilson",
+  "quantity": "high %",
+  "paper": "96",
+  "value": 96.3259,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "54/59 (counts from public readout)"
+ },
+ {
+  "check": "Physician majority 52/117: Wilson",
+  "quantity": "low %",
+  "paper": "36",
+  "value": 35.759600000000006,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "52/117 (counts from public readout)"
+ },
+ {
+  "check": "Physician majority 52/117: Wilson",
+  "quantity": "high %",
+  "paper": "53",
+  "value": 53.4825,
+  "computed_by": "Wolfram|Alpha",
+  "pass": true,
+  "inputs": "52/117 (counts from public readout)"
+ }
+]
