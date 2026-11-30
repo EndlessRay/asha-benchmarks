@@ -94,7 +94,7 @@ For the 5,000-item run, `healthbench-5000-2026-09-20/` holds every completion an
 
 ## History of this repository
 
-This repository consolidates ten earlier public repositories: nine imported with full commit history, and `asha-bench-public`, renamed to this repository. The ten are `asha-bench-public`, `dnai-models`, `asha-healthbench-2026-06-26`, `asha-aom-chart-2026-08`, `asha-a2a`, `polymath-a2a`, `sage-a2a`, `artha-a2a`, `harley-a2a` and `feng-a2a`. The originals are archived read-only, so every published link to them still resolves.
+This repository consolidates ten earlier public repositories: nine imported with full commit history, and `asha-bench-public`, renamed to this repository. The ten are `asha-bench-public`, `dnai-models`, `asha-healthbench-2026-06-26`, `asha-aom-chart-2026-08`, `asha-a2a`, `polymath-a2a`, `sage-a2a`, `artha-a2a`, `harley-a2a` and `feng-a2a`. The originals are archived read-only, so every published link to them still resolves. Its history was rewritten on 21 and 22 November 2026 to remove instruction text and private paths; earlier commit ids no longer resolve, and scores and data are unchanged.
 
 Many folders cite commit ids for pre-registrations and run pins. Unless a folder says otherwise, those commits are in DNAi's private repository and do not resolve here.
 

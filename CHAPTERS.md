@@ -98,7 +98,7 @@ asha-bench-public/
 
 1. **Pre-registration.** Hypotheses and decision rules committed in Git *before* the run.
 2. **Bit-exact reproducibility.** Every number reproduces from input SHA + per-turn / per-question JSONL + analysis script. No hidden post-processing.
-3. **Honest disclosure.** Overturned claims, failed pre-registered gates and departures from upstream protocols are documented in this repository.
+3. **Honest disclosure.** Overturned claims, failed pre-registered gates and departures from upstream protocols are documented in this repository. Its history was rewritten on 21 and 22 November 2026 to remove instruction text and private paths; earlier commit ids no longer resolve, and scores and data are unchanged.
 4. **Preprint discipline.** Upstream is named as preprint (Au Yeung 2025) or peer-reviewed (MedQA / Jin 2020). Never elided.
 
 ## Reproduce, end-to-end
