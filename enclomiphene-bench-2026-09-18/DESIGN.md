@@ -178,3 +178,5 @@ File it against `core/prompts.py` with the transcript.
 - 1.0.1 (2026-09-18): H1 scale correction (see above), bare-model comparator
   runner for the clinician arm, Vertex and GPT-5 env notes. Question files
   unchanged (SHA-256 in `bench-public/enclomiphene-bench-2026-09-18/data/DATASET_LOCK.md`).
+
+Note added 30 November 2026: the text above is left as committed before the run. Two internal working notes in it, the follow-up assigned to an internal agent under the corpus check and the instruction on where to file a prompt bug under the pre-registered expectations, are drafting notes and are withdrawn from the public record; they change no question, expectation or result. The `bench-public/enclomiphene-bench-2026-09-18/` path in the change log is this repository's `enclomiphene-bench-2026-09-18/` folder.

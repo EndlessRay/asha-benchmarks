@@ -126,3 +126,5 @@ three-judge panel, 63.8). Each is corrected with the grader that produced it; no
 ## Artifacts
 
 Code: `scripts/bench/apexj_asha_replay/`. Outputs on the company host: [redacted: internal path].
+
+Note added 30 November 2026: the text above is left as committed. The approval and budget lines (the line under the title, the approval and cost in the decision rule, the cost cap, and the approval in the heading of amendment A3 and its budget item) are internal administrative records, withdrawn from the public record; they have no bearing on the method or the results. Commit ids and file paths cited above are in DNAi's private repository and do not resolve here.

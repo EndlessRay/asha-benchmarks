@@ -1,7 +1,7 @@
 # Readout: reference rubric rendering for every arm in the benchmarks paper (2026-10-31)
 
-Pre-registration: `PREREGISTRATION.md` (commit `1b3bf35dc`, 21:28 ET), amendment 1 (`54cc0c8cd`, 21:31 ET).
-Grading 01:32 to 01:52 UTC, 1 Nov 2026, on the 5090 (`[redacted-path]`).
+Pre-registration: `PREREGISTRATION.md` (commit `1b3bf35dc`, 21:28 ET), amendment 1 (`54cc0c8cd`, 21:31 ET); both commits are in DNAi's private repository and do not resolve here.
+Grading 01:32 to 01:52 UTC, 1 Nov 2026, on the GPU server (`[redacted-path]`).
 
 ## Runs
 
@@ -17,9 +17,9 @@ No run exceeded the 2% failure rule. Failed calls are excluded item by item, as 
 
 Every arm's as-run grade file, scored by the same code, reproduces the published figure: frozen Apex-J and
 GPT-6 Astra on HealthBench (all 5,000 60.7 vs 52.7; Hard 42.0 vs 29.4; length-adjusted 58.8 vs 53.2 and 40.1 vs
-30.1; 500-item sample 61.6 vs 53.2; better/worse counts and axis deltas); June tiers (Base 28.3, Mid 37.9, Apex
+30.1; 500-item sample 61.6 vs 53.2; better/worse counts and axis deltas); June tiers (Base 28.3 on 995 scored items (28.35 on 1,000 as recomputed), Mid 37.9, Apex
 44.8; Mid vs Base +9.7; Apex vs Mid +6.6, 449/309/140); HealthBench Professional (all 525 68.8 vs 64.8, P 0.0014;
-Opus 4.8 72.7 vs 67.3; holdout 67.9 vs 65.7, P 0.23; Opus holdout +4.6, P 0.03; slice +5.3, P 0.002).
+Opus 4.8 72.7 vs 67.3 on the 523 items with an Opus grade; holdout 67.9 vs 65.7, P 0.23; Opus holdout +4.6, P 0.03; slice +5.3, P 0.002).
 P values for HealthBench rows differ from the earlier readouts in the second significant figure; every P value in
 the paper now comes from `frozen_pair_points.py`.
 
@@ -34,7 +34,7 @@ the paper now comes from `frozen_pair_points.py`.
 | Vishwanath et al. 500, length-adjusted | 56.6 | 63.8 | +7.2 (5.3 to 9.1) | 3.2e-13 |
 | Vishwanath et al. 500, unadjusted | 56.5 | 65.7 | +9.2 (7.2 to 11.2) | 1.0e-18 |
 | Professional all 525, GPT-5.4 | 65.3 | 69.6 | +4.3 (1.8 to 6.7) | 6.5e-4 |
-| Professional all 525, Opus 4.8 | 68.6 | 73.9 | +5.3 (2.9 to 7.8) | 2e-5 |
+| Professional, Opus 4.8 (523 items with an Opus grade) | 68.6 | 73.9 | +5.3 (2.9 to 7.8) | 2e-5 |
 | Professional holdout 225, GPT-5.4 | 65.9 | 68.6 | +2.7 (-0.8 to 6.2) | 0.13 |
 | Professional holdout 225, Opus 4.8 | 69.2 | 74.0 | +4.8 (1.1 to 8.5) | 0.012 |
 | Professional slice 300, GPT-5.4 | 64.9 | 70.4 | +5.5 (2.1 to 8.9) | 0.0017 |
@@ -49,8 +49,8 @@ Harm (penalty criteria met, pooled): all 5,000 Asha 20.3% vs 20.8%; Hard 23.8% v
 HealthBench Professional holdout board (GPT-5.4): Asha Apex-J 68.6; GPT-6 Astra 65.9; GPT-5.6 Sol 59.4; Claude
 Opus 5 55.2; Claude Sonnet 5 54.6; Claude Fable 5.1 53.1; GPT-5.6 Luna 52.9; Asha P6 52.7; Asha Base 52.1; Gemini
 3.8 Flash 50.1; Claude Opus 4.8 49.7; Glass Health 5.5 43.8; Gemini 3.1 Pro 40.1; Claude Sonnet 4.6 39.4
-(`results/fig_head_to_head_professional_holdout.jsonl`). Opus 4.8 on all 525: physician-written answers 50.1,
-Glass Health 5.5 46.2.
+(`results/fig_head_to_head_professional_holdout.jsonl`). Opus 4.8, on the items with an Opus grade: physician-written answers 50.1 (517),
+Glass Health 5.5 46.2 (518); Apex-J against GPT-6 Astra on 523.
 
 ## Deviations
 
@@ -63,5 +63,5 @@ Glass Health 5.5 46.2.
 ## Files
 
 - `results/frozen_pair_points.json`, `results/june_tiers_points.json`, `results/hbp_readouts/*.json`
-- Merged per-item grade files stay on the 5090 (`merged/`, `hbp_root/`); HealthBench Professional per-item data are
+- Merged per-item grade files stay on the GPU server; HealthBench Professional per-item data are
   not published, per its dataset card.

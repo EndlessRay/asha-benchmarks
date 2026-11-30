@@ -1,7 +1,7 @@
-# MedQA — DNAi Asha + Frontier Models — 2026-05-04
+# MedQA: DNAi Asha and frontier models, 2026-05-04
 
 Run date: **2026-05-04 (UTC)**
-Run owner: DNAi Systems, Inc.
+Run owner: DNAi Systems Co.
 Status: Polymath-retested 2026-05-11. See `reports/` for the validated claims.
 
 ## Dataset (input lock)
@@ -34,10 +34,10 @@ All arms ran the same 1,273 questions on the same day, single-shot, no Medprompt
 | Arm | Correct | n | Accuracy | Wilson 95% CI | Parse failures |
 |-----|--------:|--:|---------:|-------------:|---------------:|
 | **Asha** | **1216** | 1273 | **95.52%** | [94.24, 96.53] | **0** |
-| Claude Opus 4.5 | 1205 | 1273 | 94.66% | [93.30, 95.74] | 1 |
-| OpenAI o4-mini-high | 1194 | 1273 | 93.79% | [92.34, 94.95] | 31 |
-| Gemini 3.1 Pro Preview | 1175 | 1273 | 92.30% | [90.71, 93.62] | 71 |
-| GPT-4o | 1166 | 1273 | 91.59% | [89.94, 92.98] | 0 |
+| Claude Opus 4.5 | 1205 | 1273 | 94.66% | [93.28, 95.76] | 1 |
+| OpenAI o4-mini-high | 1194 | 1273 | 93.79% | [92.33, 94.99] | 31 |
+| Gemini 3.1 Pro Preview | 1175 | 1273 | 92.30% | [90.71, 93.64] | 71 |
+| GPT-4o | 1166 | 1273 | 91.59% | [89.94, 93.00] | 0 |
 
 Reproduce: `python3 scripts/compute_accuracy.py`.
 
@@ -73,9 +73,9 @@ The +3.22 pp paired lift is bit-exact reproducible from the raw response data. R
 
 **Verdict**: at α=0.05, Asha and Claude Opus 4.5 are **statistically indistinguishable on MedQA accuracy**. The Pareto claim is about cost: Asha matches Opus on accuracy at roughly a quarter of the marginal inference cost, *not* about superiority of accuracy.
 
-## Wrong-letter independence — overturned, see `reports/03_wrong_letter_test.md`
+## Wrong-letter independence: overturned; see `reports/03_wrong_letter_test.md`
 
-A claim in our 2026-05-04 preliminary YC narrative — *"when both arms are wrong they pick the same wrong letter 34.4% of the time, consistent with H0=33.3%, so Asha's errors are independent of Gemini's parametric prior"* — was **overturned** by the 2026-05-11 Polymath audit.
+An earlier internal claim (2026-05-04), *"when both arms are wrong they pick the same wrong letter 34.4% of the time, consistent with H0=33.3%, so Asha's errors are independent of Gemini's parametric prior"*, was **overturned** by the 2026-05-11 Polymath audit.
 
 Corrected, parser-conditioned test:
 - The valid sub-test restricts to the n=12 questions where BOTH arms emitted a parseable wrong letter (the original n=32 incorrectly included 20 cases where Gemini was unparseable, which can never share a letter).
@@ -101,7 +101,7 @@ Pareto: Asha matches Opus 4.5's accuracy (statistically indistinguishable) at ro
 ## How to reproduce every number above
 
 ```bash
-cd bench-public/medqa-2026-05-04
+cd medqa-2026-05-04
 # 1. Verify the input dataset SHA-256
 python3 scripts/verify_dataset_sha.py /path/to/jind11/MedQA/data/medqa_usmle_4opt_test.jsonl
 # 2. Accuracy table
@@ -118,36 +118,19 @@ Each script consumes only the per-question JSONL records in `results/` and emits
 
 We treat decontamination as three layers, each with a different defensibility status. Be honest about each layer rather than gesturing at "decontamination" as a single thing.
 
-### L1 — Retrieval-layer collection exclude (done, audit-verified)
+### L1: Retrieval-layer collection exclude (done; recorded in the private run file)
 
-The Citadel monorepo includes a private benchmark scaffolding collection named `medqa_usmle` (used internally to track which questions have appeared in our internal training and evaluation pipelines). The audit harness `tests/benchmarks/medqa_8arm.py` defaults to excluding this collection from every KIL retrieval call. The exclusion is threaded through `set_kil_exclude_collections()` (a contextvar) into `engines/knowledge_integration_layer.py`, which filters the named collection out of every retrieval result during the request.
+DNAi's retrieval store holds a private collection named `medqa_usmle` (used internally to track which questions have appeared in our internal evaluation pipelines). The run's harness excluded this collection from every retrieval call, and the retrieval layer filtered it out of every result during the request.
 
-**Audit signature**: every Asha response record in this bundle carries `meta.exclude = ["medqa_usmle"]`. We re-verify this trivially:
+**Exclusion record**: the exclusion is recorded in the private source run file; the public records do not carry the field. That run file is in DNAi's private repository and is not redistributed here because it contains full response text. `scripts/verify_decontamination_signature.py` checks it for anyone who holds a copy.
 
-```bash
-python3 -c "
-import json, sys
-with open('results/asha_per_question.jsonl') as f:
-    n = ok = 0
-    for L in f:
-        r = json.loads(L)
-        n += 1
-        # the exclude flag is recorded in the source result file's meta block;
-        # this bundle preserves a compact projection. The full meta payload is in the
-        # parent Citadel repo's medqa_results/medqa_6arm_20260504_060220.json.
-print(f'records in bundle: {n}')
-"
-```
-
-In the parent run file (`medqa_results/medqa_6arm_20260504_060220.json` in the Citadel monorepo, not redistributed here) the audit signature is present on 1,273 of 1,273 records — see `scripts/verify_decontamination_signature.py`.
-
-### L2 — Cross-collection n-gram sweep (not done; standard literature decontamination)
+### L2: Cross-collection n-gram sweep (not done; standard literature decontamination)
 
 Whether MedQA-derived test content was ingested under a *different* collection name (e.g. a USMLE prep book PDF) is not yet verified by an n-gram sweep across the other 590 retrieval collections. The standard Brown et al. 2020 GPT-3 protocol is verbatim 13-gram overlap; we plan to publish an L2 addendum to this bundle running that sweep against the full Qdrant corpus. The +3.22 pp paired lift over bare Gemini, the headline number, is partially robust to L2 contamination: any verbatim retrieval hit benefits Asha only, but the underlying-LM exposure (L3) is universal across all arms.
 
-### L3 — Base-language-model pretraining contamination (universal, unprovable)
+### L3: Base-language-model pretraining contamination (universal, unprovable)
 
-MedQA has been public since 2020. Every frontier model used in this run (GPT-4o, Claude Opus 4.5, OpenAI o4-mini-high, Gemini 3.1 Pro, GPT-4o) has near-certainly seen the dataset during pretraining. We have no access to any provider's training corpus and cannot verify or exclude this. **This is universal across all arms.** The paired-McNemar design measures Asha's incremental contribution *above* whatever the base LM already learned, which is the appropriate control for L3 contamination. The absolute accuracy numbers (e.g. 95.52%) sit inside an L3 contamination band that we cannot tighten; the paired *delta* (+3.22 pp) is what's defensible.
+MedQA has been public since 2020. Every frontier model used in this run (GPT-4o, Claude Opus 4.5, OpenAI o4-mini-high, Gemini 3.1 Pro) has near-certainly seen the dataset during pretraining. We have no access to any provider's training corpus and cannot verify or exclude this. **This is universal across all arms.** The paired-McNemar design measures Asha's incremental contribution *above* whatever the base LM already learned, which is the appropriate control for L3 contamination. The absolute accuracy numbers (e.g. 95.52%) sit inside an L3 contamination band that we cannot tighten; the paired *delta* (+3.22 pp) is what's defensible.
 
 ## Methodology limitations & forward work
 

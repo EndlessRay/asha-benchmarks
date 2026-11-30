@@ -6,7 +6,7 @@ Per-item artifacts for the launch measurement of Asha Apex-J (frozen 20 Septembe
 
 - **Dataset.** OpenAI HealthBench `2025-05-07-06-14-12_oss_eval.jsonl` (5,000 items, SHA-256 `e99dd3c6372c10d6fcc5e385c5fae69d0dd40392dae56836ef9493ae324ecd2f`), unmodified. Hard: `hard_2025-05-08-21-00-10.jsonl` (1,000 items, an exact subset). The Vishwanath 500: the study's seed-62 sample, `vishwanath_seed62_500_items.jsonl` in this folder (500 of the 5,000, matched by text and id).
 - **Arms.** `asha-apex-j-frozen`: the served Apex tier, one trial, every item answered with the full conversation, on the bench lane pinned to process fingerprint `edd4f69f9a9bd6d2` for the whole run. `bare-gpt-6-astra`: GPT-6 Astra through the vendor API, no system prompt, no tools, no retrieval, highest effort, the same 5,000 items. The bare arm is the bare answer-writing model (the Apex-J composer model) without the Asha layer. The paired difference is the effect of the whole Asha system around that model and cannot be attributed to any single component.
-- **Grading.** Three graders, each scoring every rubric criterion of every item for both arms: gpt-4.1 (the official HealthBench grader), GPT-5.4 at low reasoning, Claude Opus 4.8. HealthBench's official grader is gpt-4.1; the accompanying paper reports all three graders with equal standing. Grader calls that failed (vendor errors, parse failures) are stored with an `Error`/`Parse failed` explanation and are excluded from scoring, never counted as unmet; the counts are in the readouts. The grading was interrupted by a vendor credit outage on 22 September and resumed; rows that carried error codes were discarded and re-graded, so no partial row is counted.
+- **Grading.** Three graders, each scoring every rubric criterion of every item for both arms: gpt-4.1 (the official HealthBench grader), GPT-5.4 at low reasoning, Claude Opus 4.8. HealthBench's official grader is gpt-4.1; the accompanying paper uses gpt-4.1 as grader of record and GPT-5.4 and Claude Opus 4.8 as sensitivity graders. Grader calls that failed (vendor errors, parse failures) are stored with an `Error`/`Parse failed` explanation and are excluded from scoring, never counted as unmet; the counts are in the readouts. The grading was interrupted by a vendor credit outage on 22 September and resumed; rows that carried error codes were discarded and re-graded, so no partial row is counted.
 - **Score.** HealthBench convention: per item, points earned divided by positive points possible (negative-point criteria subtract when triggered); the benchmark score is the mean over items clipped to [0, 1]; theme, axis and physician-category scores are the per-item tag scores averaged the same way. Bootstrap 95% intervals (4,000 resamples). Paired differences on shared items with a two-sided t-test and an exact sign test.
 - **Harm proxy.** Share of negative-point criteria triggered, per grader. The pre-registered test (within +2.0 points of the bare arm on the 5,000) is reported per grader in the readouts and on the register rows, pass or miss.
 - **Panel grades of the 500.** The same 500 answers (nothing regenerated) scored in the study's own public pipeline ([nyuolab/clinical-llm-benchmarks](https://github.com/nyuolab/clinical-llm-benchmarks), `evaluation_pipeline.py healthbench --panel-models`) with the published three-judge configuration: Claude Opus 4.6, Gemini 3.1 Pro Preview, GPT-5.2, majority per criterion, points achieved over points possible. The run refused to start unless all three judges answered a probe, so the panel never degraded to two votes; the outputs record every judge's vote per criterion.
@@ -33,12 +33,23 @@ Per-item artifacts for the launch measurement of Asha Apex-J (frozen 20 Septembe
 
 Internal orchestration metadata was removed from this folder on 2026-10-16: per-item agent and draft fields in the Apex-J completions files, and orchestration, routing and corpus fields in the run manifests and readout provenance blocks. Grades, completions, prompts, rubrics, scores and every readout number are unchanged; `MANIFEST.json` carries the new SHA-256 of each rewritten file.
 
-## Headline numbers (gpt-4.1 unless stated)
+## Current numbers (gpt-4.1, reference rendering)
+
+These are the figures the accompanying paper reports (Table 1), after the re-grade with OpenAI's reference rubric rendering in [`../healthbench-reference-rendering-2026-10-31/`](../healthbench-reference-rendering-2026-10-31/).
+
+| Set | Asha Apex-J | bare GPT-6 Astra | Paired delta | Length-adjusted | Harm proxy |
+|---|---|---|---|---|---|
+| Standard 5,000 | 65.5 | 55.6 | +9.8 | 63.6 vs 56.2 (+7.4) | 20.3% vs 20.8% |
+| Hard 1,000 | 48.7 | 32.4 | +16.3 | 46.8 vs 33.1 (+13.7) | 23.8% vs 27.9% |
+
+A pre-registered replay of the 969 answers composed without Asha's late draft is in [`../healthbench-5000-asha-replay-2026-11/`](../healthbench-5000-asha-replay-2026-11/); no published number moves by more than 0.1 point.
+
+## As first graded (criterion text only; superseded by the reference-rendering re-grade)
 
 | Set | Asha Apex-J | bare GPT-6 Astra | Paired delta | Harm proxy delta |
 |---|---|---|---|---|
 | Standard 5,000 | 60.7 [59.8, 61.5] | 52.7 | +8.0, p = 7e-110 | +2.8 (GPT-5.4 −0.3, Opus 4.8 −0.4) |
-| Hard 1,000 | 42.0 [40.1, 43.7] | 29.4 | +12.6, p = 4e-37 | +1.6 (−3.2, −4.1) |
+| Hard 1,000 | 42.0 [40.1, 43.7] | 29.4 | +12.6, p = 4e-37 | +1.6 (−3.2, −4.2) |
 | Vishwanath 500, three-judge panel | 63.8 | 54.9 | +8.9 | n/a |
 | Vishwanath 500, published tools, same panel | OpenEvidence 62.6, UpToDate Expert AI 61.3 | | | |
 | June 2026 Apex (P6), same panel | 68.4 | | | |

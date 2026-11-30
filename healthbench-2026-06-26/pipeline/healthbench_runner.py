@@ -578,7 +578,7 @@ def main():
     )
     parser.add_argument(
         "--api-url", default="http://localhost:8001",
-        help="Asha API URL (default: LAN direct to 5090, bypasses Cloudflare)",
+        help="Asha API URL (default: direct to the GPU server, bypasses Cloudflare)",
     )
     parser.add_argument("--output-dir", default="healthbench_results")
     parser.add_argument("--checkpoint-interval", type=int, default=100)

@@ -66,3 +66,5 @@ The grader's own loop saves a row only when its score is defined; a penalty-only
 so the first launch (01:29 to 01:31 UTC) saved nothing and was stopped. `points_regrade_drive.py` calls the
 same `HealthBenchGrader.grade_sample` (same prompt, rendering and model settings) and writes every row; it
 stops a run when more than half of its first 100 criterion calls fail. No grading choice changes.
+
+Note added 30 November 2026: the text above is left as committed before grading. The approval line under the title and the Budget section are internal administrative records, withdrawn from the public record; they have no bearing on the method or the results. The host name in the table header means the GPU server. The polarity-error rates under "Not re-graded" (2 to 5% against 18 to 27%) were written before this round; the paper reports 1% to 5% of omission verdicts for GPT-5.4 and Claude Opus 4.8 against 14% to 27% for GPT-4.1 without points. Commit ids and file paths cited above are in DNAi's private repository and do not resolve here.

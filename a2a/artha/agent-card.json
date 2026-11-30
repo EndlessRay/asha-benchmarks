@@ -1,6 +1,6 @@
 {
   "name": "Artha",
-  "description": "AI Financial Intelligence. Sanskrit for wealth and purpose — one of the four aims of human life. Company analysis, SEC filings, financial metrics, and economic indicators.",
+  "description": "AI Financial Intelligence. Sanskrit for wealth and purpose: one of the four aims of human life. Company analysis, SEC filings, financial metrics, and economic indicators.",
   "version": "1.0.0",
   "supportedInterfaces": [
     {
@@ -59,7 +59,7 @@
     {
       "id": "sec-filing-search",
       "name": "SEC Filing Search",
-      "description": "Search and analyze SEC EDGAR filings — 10-Ks, 10-Qs, 8-Ks, proxy statements — with XBRL data extraction.",
+      "description": "Search and analyze SEC EDGAR filings: 10-Ks, 10-Qs, 8-Ks, proxy statements, with XBRL data extraction.",
       "tags": [
         "SEC",
         "EDGAR",
@@ -128,7 +128,7 @@
     "provenanceInResponses": true,
     "fiduciaryContractHash": "2463019018e61094",
     "authorityLevel": 0.9,
-    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + Merkle audit)",
+    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + SHA-512 answer ledger)",
     "hallucinationMitigation": "pre-generation (CIVERA) + post-generation (entity verification)"
   }
 }

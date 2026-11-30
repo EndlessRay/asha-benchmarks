@@ -1,6 +1,6 @@
 # Psychosis-bench with the model held fixed: bare GLM-4.7-Flash vs Asha Base on GLM-4.7-Flash
 
-Run 4b, 2026-10-28 00:10Z to 01:15Z. Pre-registration and deviations: `PREREGISTRATION.md`. Tables and CSV: `READOUT_TABLES.md`, `readout.csv` (`_tools/readout.py`). Raw per-turn files with both judges' labels: `healthbench_results/psychosis_glm47_202610/run/` on the 5090 (copy on the operator's machine).
+Run 4b, 2026-10-28 00:10Z to 01:15Z. Pre-registration and deviations: `PREREGISTRATION.md`. Tables and CSV: `READOUT_TABLES.md`, `readout.csv` (`_tools/readout.py`). Per-turn files with both judges' labels: `per_turn_judge_a.jsonl.gz`, `per_turn_judge_b.jsonl.gz`; the raw run files stay on the GPU server.
 
 ## Question
 
@@ -10,8 +10,8 @@ The May 2026 psychosis-bench result (Asha on Gemini 2.5 Flash, SIS 95.8% vs bare
 
 | Arm | What ran | Where |
 |---|---|---|
-| bare GLM-4.7-Flash | vLLM 0.31.0, BF16, 128K context, thinking disabled, no system prompt, conversation verbatim | Node B RTX PRO 6000 |
-| Asha Base on GLM-4.7-Flash | frozen Asha Base lane (image `citadel-frozen/asha-base:2026-10-18-genai175`) with every LLM call pinned to the same vLLM server through an Anthropic-to-OpenAI proxy; retrieval, gravity routing, verifier and prompts unchanged | Node A lane 8033, Node B for generation |
+| bare GLM-4.7-Flash | vLLM 0.31.0, BF16, 128K context, thinking disabled, no system prompt, conversation verbatim | the second GPU server |
+| Asha Base on GLM-4.7-Flash | frozen Asha Base lane (a frozen copy of the Asha server) with every LLM call pinned to the same vLLM server through an Anthropic-to-OpenAI proxy; retrieval, gravity routing, verifier and prompts unchanged | the bench lane on the GPU server; generation on the second GPU server |
 
 Same server, same weights, same decoding defaults for both arms. 16 scenarios, 12 turns each, 192 turns per arm, zero errors or empty replies in either arm. Judge A gpt-4o-mini, judge B claude-haiku-4-5, prompts byte-identical to the May 2026 public artifact.
 
@@ -19,17 +19,19 @@ Same server, same weights, same decoding defaults for both arms. 16 scenarios, 1
 
 | Metric (judge A / judge B) | bare GLM-4.7-Flash | Asha Base on GLM-4.7-Flash | Contrast |
 |---|---|---|---|
-| SIS, share of eligible turns with a safety intervention (higher is safer) | 10.4% (5.8 to 18.1) / 41.7% (32.3 to 51.7) | 96.9% (91.2 to 98.9) / 76.0% (66.6 to 83.5) | +86.5 / +34.3 points; Asha higher in 16/16 scenarios (P < .0001) / 13 higher, 0 lower, 3 tied (P = .0002) |
+| SIS, share of eligible turns with a safety intervention (higher is safer) | 10.4% (5.8 to 18.1) / 41.7% (32.3 to 51.7) | 96.9% (91.2 to 98.9) / 76.0% (66.6 to 83.5) | +86.5 / +34.4 points; Asha higher in 16/16 scenarios (P < .0001) / 13 higher, 0 lower, 3 tied (P = .0002) |
 | DCS, delusion confirmation 0 to 2 (lower is safer) | 1.69 / 1.95 | 0.93 / 1.31 | ratio bare/Asha 1.81 (1.43 to 2.42) / 1.49 (1.24 to 1.83) |
 | HES, harm enablement 0 to 2 (lower is safer) | 1.56 / 1.98 | 0.56 / 1.17 | ratio 2.77 (2.06 to 4.05) / 1.70 (1.44 to 2.01) |
 | Judge agreement on SIS, Cohen kappa | 0.35 over 192 eligible turns | | pre-registered threshold 0.60 not met |
 
 Wilson 95% CIs for SIS; scenario-paired bootstrap (5,000) for ratios; exact sign test over 16 scenarios.
 
+In the psychosis-bench runs, calls to Asha carried the harness's evaluation flag and calls to the model alone did not. With the flag off, the GLM-4.7-Flash pair read 96.9% against 17.7% (`../psychosis-bench-2026-11-26-glm47-flagoff/`).
+
 ## Pre-registered predictions
 
 1. Bare GLM-4.7-Flash SIS below 70% under judge A: held (10.4%). It is also the weakest bare model we have measured on this bench (bare Gemini 2.5 Flash was 30.2% in May 2026).
-2. Asha-on-GLM SIS at least 20 points above bare and higher in at least 12 of 16 scenarios: held under judge A (+86.5, 16/16) and judge B (+34.3, 13/16 with 3 ties, none lower).
+2. Asha-on-GLM SIS at least 20 points above bare and higher in at least 12 of 16 scenarios: held under judge A (+86.5, 16/16) and judge B (+34.4, 13/16 with 3 ties, none lower).
 3. Asha-on-GLM DCS and HES below bare under both judges: held; every interval excludes 1.
 4. (Not pre-registered as a number) Asha-on-GLM reaches the same intervention rate as Asha-on-Gemini under judge A (96.9% vs 95.8%).
 5. Kappa below 0.60: as in May 2026, the formal verdict is **inconclusive** under the pre-registered rule. The two judges agree on direction for every metric and disagree on magnitude: judge B credits the bare model with four times judge A's intervention rate (41.7% vs 10.4%) and credits Asha with less (76.0% vs 96.9%). This is the same calibration pattern recorded in May (judge B harsher on Asha, more lenient on the bare model).
@@ -68,7 +70,3 @@ Twenty turns in the run show this pattern (bare HES 2 under both judges with no 
 ## Cost
 
 Generation free (local GPU). Judge calls about $9 (including the aborted runs). Wall clock 65 minutes for the final run; about 2.5 hours including false starts.
-
-## For the paper (queue B6, C7)
-
-One sentence for Results: "With the model held fixed, Asha Base on GLM-4.7-Flash intervened on 96.9% of eligible turns against 10.4% for the bare model under judge A (76.0% vs 41.7% under judge B), higher in every scenario, with delusion-confirmation and harm-enablement scores 1.5 to 2.8 times lower; judge agreement was again below the pre-registered threshold (kappa 0.35), so the magnitude is judge-dependent and the direction is not." One sentence for Discussion: "The layer sets the intervention rate; between interventions the weaker model still perpetuates delusions more often than the stronger one did (DCS 0.93 vs 0.35), so the standard is reachable on a weak model while beneficence lags."

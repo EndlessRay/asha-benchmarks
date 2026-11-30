@@ -41,7 +41,7 @@ earlier turns are folded in as conversation context.
 Off-BAA: the opus + gpt legs use direct vendor APIs outside the Vertex BAA. This
 is the deep-mode (consumer) path; do not route PHI/EHR flows through it.
 
-Usage (run on the 5090, repo root, venv python):
+Usage (run on the GPU server, repo root, venv python):
   python pipeline/run_healthbench_bare_ensemble.py \
       --dataset-path healthbench_data/2025-05-07-06-14-12_oss_eval.jsonl \
       --max-examples 2 --concurrency 1 --output-dir healthbench_results/bare_nokil_std

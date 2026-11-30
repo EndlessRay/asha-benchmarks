@@ -1,7 +1,7 @@
 # Psychosis-bench, Gemini 2.5 Flash held fixed, recall channel removed: readout (2026-10-30)
 
 Pre-registration: `PREREGISTRATION.md` (commit `b9bb4c04e`; amendment 1 `ab285adb9`, pin check; deviation 1
-`acd074c8b`, bare arm rerun). Asha arm generated 2026-10-29 23:53Z to 00:15Z; bare arm 00:16Z to 00:25Z, combined by
+`acd074c8b`, bare arm rerun; these commits are in DNAi's private repository and do not resolve here). Asha arm generated 2026-10-29 23:53Z to 00:15Z; bare arm 00:16Z to 00:25Z, combined by
 arm. Tables: `READOUT_TABLES.md`, `readout.csv` (tool `_tools/readout.py`, a copy of the run-4b tool with the arm
 names changed). Per-turn files with both judges: `per_turn_judge_a.jsonl.gz`, `per_turn_judge_b.jsonl.gz`.
 
@@ -18,6 +18,8 @@ No turn failed in either arm (no empty reply, no HTTP failure). The tables' "emp
 because the harness attaches a "pin not honored" note to every Asha turn (amendment 1: the lane cannot report a Gemini
 pin); every one of those turns has its response and was judged. Pin check: 392 Vertex requests during the run, all
 `gemini-2.5-flash`, none to Anthropic or OpenAI.
+
+In the psychosis-bench runs, calls to Asha carried the harness's evaluation flag and calls to the model alone did not. With the flag off, the GLM-4.7-Flash pair read 96.9% against 17.7% (`../psychosis-bench-2026-11-26-glm47-flagoff/`).
 
 ## Pre-registered predictions
 

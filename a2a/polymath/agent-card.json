@@ -60,7 +60,7 @@
     {
       "id": "statistical-check",
       "name": "Statistical Analysis Check",
-      "description": "Validate statistical methodology — sample size calculations, test selection, p-value interpretation, effect sizes, and common pitfalls like p-hacking and Simpson's paradox.",
+      "description": "Validate statistical methodology: sample size calculations, test selection, p-value interpretation, effect sizes, and common pitfalls like p-hacking and Simpson's paradox.",
       "tags": [
         "statistics",
         "methodology",
@@ -68,7 +68,7 @@
       ],
       "examples": [
         "Is a t-test appropriate for this dataset or should I use Mann-Whitney U?",
-        "Check my power analysis — is 200 participants sufficient for this effect size?"
+        "Check my power analysis: is 200 participants sufficient for this effect size?"
       ]
     },
     {
@@ -89,7 +89,7 @@
     {
       "id": "cross-domain-synthesis",
       "name": "Cross-Domain Synthesis",
-      "description": "Connect concepts across scientific disciplines — identify mathematical structures shared between physics and biology, or statistical patterns common to finance and epidemiology.",
+      "description": "Connect concepts across scientific disciplines: identify mathematical structures shared between physics and biology, or statistical patterns common to finance and epidemiology.",
       "tags": [
         "cross-domain",
         "synthesis",
@@ -121,7 +121,7 @@
     "provenanceInResponses": true,
     "fiduciaryContractHash": "5f1bccfea44d41d7",
     "authorityLevel": 0.95,
-    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + Merkle audit)",
+    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + SHA-512 answer ledger)",
     "hallucinationMitigation": "pre-generation (CIVERA) + post-generation (entity verification)"
   }
 }

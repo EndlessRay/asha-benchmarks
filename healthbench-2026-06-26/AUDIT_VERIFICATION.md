@@ -1,10 +1,11 @@
-# Independent auditability verification
+# Audit verification
 
-Asha's architecture emits a cryptographically hash-anchored record for every
-interaction (a SHA-512 Bonsai-Merkle ledger), and publishes a live, public
-cryptographic commitment to its knowledge-corpus state. This document shows how
-any third party can verify these claims without trusting DNAi beyond the bytes
-the public API returns.
+Asha writes every answer to a ledger row carrying a SHA-512 hash of the
+response; answers with a structured claim record are also committed to an
+append-only Merkle tree. A public endpoint serves a SHA-512 commitment over the
+vector counts of 20 named collections, which you can recompute with no DNAi
+code. This document shows how any third party can check the commitment without
+trusting DNAi beyond the bytes the public API returns.
 
 ## 1. Corpus-state commitment (live, reproducible now)
 
@@ -29,7 +30,7 @@ $ python3 verify_audit.py corpus
 
 What this proves: the published hash is a deterministic SHA-512 of the exact
 collection counts the endpoint reports. Changing any count changes the hash, so
-the commitment is tamper-evident. The preimage is
+anyone can check the published counts against the commitment. The preimage is
 `"|".join(f"{name}:{count}")` over collections sorted by name; the verifier
 reimplements that independently, so the check does not rely on DNAi code.
 
@@ -43,14 +44,12 @@ them publicly would leak the existence of individual users. The commitment
 covers the large, shareable sources so the hash is meaningful and reproducible
 without exposing private data.
 
-## 2. Per-interaction inclusion proofs
+## 2. Merkle tree for structured claim records
 
-Every interaction's evidence and response hashes are stored as SHA-512 leaves in
-an append-only Bonsai-Merkle ledger (live counts at the time of writing:
-~13,000 leaf nodes, ~15,500 checkpoint roots, ~2.2M vector-provenance bindings).
-A Merkle inclusion proof for a single interaction is verifiable offline.
-`figures/make_audit_figure.py` emits a representative `receipt.json`,
-which the verifier confirms:
+Answers with a structured claim record are also committed to an append-only
+Merkle tree. `receipt.json` is a representative example made by
+`figures/make_audit_figure.py` and does not come from a user's answer. The
+verifier recomputes the root from the example leaf and its path:
 
 ```
 $ python3 verify_audit.py inclusion --receipt receipt.json
@@ -58,20 +57,16 @@ $ python3 verify_audit.py inclusion --receipt receipt.json
   signature: VALID (root is signed by the published key)
 ```
 
-The verifier recomputes the root from the leaf and the inclusion path
-(`SHA-512(0x01 || left || right)` at each step, the standard construction) and
-verifies the Ed25519 signature against the receipt's public key. This is a
-representative record: the crypto is real and recomputable, but the signing key
-is a representative key. Production root-signing with a published audit key, and
-a public per-interaction proof endpoint that serves these receipts for live
-interactions, are the next hardening step (see the manuscript Code-availability
-section).
+At each step it computes `SHA-512(0x01 || left || right)`, the standard
+construction, and checks the Ed25519 signature against the receipt's public key.
+The signing key in the example is a representative key. Production root signing
+with a published audit key, and a public endpoint that serves receipts for live
+answers, do not exist yet.
 
-## What is required to trust this
+## What is required to check this
 
 - **Corpus commitment:** nothing beyond the public endpoint and `verify_audit.py`.
-  Reproducible by anyone, today.
-- **Per-interaction proof:** the inclusion path and root, plus (for the strongest
-  guarantee) an externally anchored, signed root so the committed root itself
-  cannot be backdated. The first is cryptographic; the second is the planned
-  external-timestamp anchor.
+  Anyone can run it today.
+- **Example receipt:** the file and `verify_audit.py`. It shows the Merkle path
+  computation on a representative record; it says nothing about any user's
+  answer.

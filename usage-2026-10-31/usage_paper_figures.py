@@ -3,7 +3,7 @@
 Human filter: scripts/audits/traction_chart.py human_where() + bench_prelude_sql() (benchmark sessions, load-test
 windows, test accounts, machine principals). Added here: DNAi staff accounts (users.email LIKE '%@dnai.systems'),
 and admin or system roles (team members' personal accounts), which human_where() does not remove. Anonymous visitors (empty or NULL user_id) are kept. Asha sessions only (sessions.agent_id = 'asha').
-Usage: python3 scripts/audits/usage_paper_figures.py   (needs SSH to the 5090; about 10 minutes)
+Usage: python3 scripts/audits/usage_paper_figures.py   (needs SSH to the GPU server; about 10 minutes)
 """
 import subprocess
 import sys
@@ -46,8 +46,8 @@ for w, cond in WINDOWS.items():
     blocks.append(block(f"{w}|all_human|staff_in", f"{H}\n AND {cond} AND {ASHA}"))
     blocks.append(block(f"{w}|all_human|staff_out", f"{H}\n AND {cond} AND {ASHA} AND {NOSTAFF}"))
     blocks.append(block(f"{w}|registered|staff_out", f"{H}\n AND {cond} AND {ASHA} AND {NOSTAFF} AND {REG}"))
-cmd = ["ssh", "-o", "ConnectTimeout=10", "-o", "LogLevel=ERROR", tc.SSH_HOST,
-       "sudo docker exec -i [redacted-host] psql -U asha -d asha_ledger -At -F','"]
+LEDGER_QUERY_CMD = "[redacted: read-only psql command on the production database]"
+cmd = ["ssh", "-o", "ConnectTimeout=10", "-o", "LogLevel=ERROR", tc.SSH_HOST, LEDGER_QUERY_CMD]
 out = subprocess.run(cmd, input=tc.bench_prelude_sql() + "".join(blocks), capture_output=True, text=True, timeout=1800)
 if out.returncode != 0:
     sys.exit(out.stderr[-2000:])

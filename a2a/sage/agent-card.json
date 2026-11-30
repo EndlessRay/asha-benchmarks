@@ -88,7 +88,7 @@
     {
       "id": "gut-health",
       "name": "Gut-Brain Axis Analysis",
-      "description": "Gut microbiome impact on mental health, immune function, and systemic inflammation — evidence-based prebiotic and probiotic recommendations.",
+      "description": "Gut microbiome impact on mental health, immune function, and systemic inflammation: evidence-based prebiotic and probiotic recommendations.",
       "tags": [
         "gut-brain",
         "microbiome",
@@ -133,7 +133,7 @@
     "provenanceInResponses": true,
     "fiduciaryContractHash": "d4e7fcd9fd090eff",
     "authorityLevel": 0.85,
-    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + Merkle audit)",
+    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + SHA-512 answer ledger)",
     "hallucinationMitigation": "pre-generation (CIVERA) + post-generation (entity verification)"
   }
 }

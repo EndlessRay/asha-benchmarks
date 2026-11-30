@@ -90,7 +90,7 @@
     {
       "id": "evidence-synthesis",
       "name": "Evidence Synthesis",
-      "description": "Synthesize evidence across multiple sources — PubMed abstracts, OpenAlex citations, PMC full-text, and StatPearls — into a coherent clinical summary with citation support.",
+      "description": "Synthesize evidence across multiple sources: PubMed abstracts, OpenAlex citations, PMC full-text, and StatPearls, into a coherent clinical summary with citation support.",
       "tags": [
         "evidence",
         "synthesis",
@@ -131,7 +131,7 @@
     "provenanceInResponses": true,
     "fiduciaryContractHash": "2060c8d4f4d15454",
     "authorityLevel": 0.95,
-    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + Merkle audit)",
+    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + SHA-512 answer ledger)",
     "hallucinationMitigation": "pre-generation (CIVERA) + post-generation (entity verification)"
   }
 }

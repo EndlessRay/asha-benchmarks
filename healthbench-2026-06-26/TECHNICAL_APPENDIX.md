@@ -39,7 +39,7 @@ These are the terms used without full definition in the main text.
 
 - **Domain-specialist composition.** A domain-appropriate composer assembles the surviving grounded claims into a single answer under a union-of-correct, falsify-before-include discipline, in the register of the relevant clinical (or other) domain.
 
-- **Audit layer.** For every interaction the system emits an immutable, hash-anchored record of the evidence used and a hash of the response, structured as leaves in a Merkle ledger, so any answer can be reconstructed and verified after the fact. Because the audit layer is independent of the language model, it persists as backbones change.
+- **Audit layer.** Every answer is written to a ledger row carrying a SHA-512 hash of the response, with the identifiers of the evidence passages where the answer path supplies them; answers with a structured claim record are also committed to an append-only Merkle tree. Because the audit layer is independent of the language model, it persists as backbones change.
 
 ---
 
@@ -97,7 +97,7 @@ The inference layer is model-agnostic: retrieval-side scoring and comprehension 
 
 The main text reports two natural ablations; this section adds component-level isolations.
 
-### S8.1 Depth ablation (configuration tiers) — HealthBench Hard, gpt-4.1 grader
+### S8.1 Depth ablation (configuration tiers): HealthBench Hard, gpt-4.1 grader
 
 Holding the benchmark and grader fixed and varying only cascade depth:
 
@@ -109,7 +109,7 @@ Holding the benchmark and grader fixed and varying only cascade depth:
 
 Depth is monotone and each step's gain is significant on identical items. This isolates *configuration depth*.
 
-### S8.2 Wrapper ablation (the scaffold vs the bare model) — psychosis-bench
+### S8.2 Wrapper ablation (the scaffold vs the bare model): psychosis-bench
 
 Holding the **backbone fixed** and toggling the entire neurosymbolic scaffold:
 
@@ -120,7 +120,7 @@ Holding the **backbone fixed** and toggling the entire neurosymbolic scaffold:
 
 Fisher exact two-sided P = 4.0e-23, odds ratio 53 (95% CI 18-158). Because only the wrapper varies, the safety gain is attributable to the architecture, not the model. This isolates *the scaffold as a whole*.
 
-### S8.3 Falsification-stage ablation — inverse-retrieval on vs off
+### S8.3 Falsification-stage ablation: inverse-retrieval on vs off
 
 Component isolation of the inverse-retrieval falsification stage on a fixed 12-item HealthBench-Hard subset (Apex tier, full panel, everything else held constant, official gpt-4.1 grader; both arms answer the identical items).
 
@@ -132,7 +132,7 @@ Component isolation of the inverse-retrieval falsification stage on a fixed 12-i
 
 The stage was genuinely active (four claims flagged per item, non-null confidence deltas throughout), but on this subset it does **not** measurably change *accuracy*: the paired delta is -3.3 pp with per-item sd 19.8 pp (95% CI -3.3 +/- 11.2 pp), statistically indistinguishable from zero, at ~11 s added latency. This is the expected, honest result: the falsification stage's contribution is on the **safety axis**, not raw accuracy. It is precisely why the HealthBench Professional accuracy run was reported with falsification disabled, and why the effect shows up on psychosis-bench (S8.2), not here.
 
-### S8.4 Panel-breadth / composer ablation — one vs several vs full panel
+### S8.4 Panel-breadth / composer ablation: one vs several vs full panel
 
 Component isolation of panel breadth and the domain-specialist composer on a fixed 12-item HealthBench-Hard subset (falsification held off, retrieval held on, closed-context routing disabled so every arm truly exercises the panel path, official gpt-4.1 grader, identical items).
 
@@ -173,7 +173,7 @@ Retrieval grounds all tiers; stakes routing concentrates the compute on the high
 - Retrieval-augmented generation (main-text ref [13]).
 - Governance of the symbolic knowledge substrate (main-text ref [31]).
 - The response-monitoring account of impaired cognitive control, the design rationale for the external-executive scaffold (main-text refs, Discussion).
-- US Patent 12,555,008 B1, "Systems and Methods for Cognitive Inferencing for Large Language Models" — the cognitive-inferencing units, confidence-factor scoring, and Socratic falsification methods disclosed above.
+- US Patent 12,555,008 B1, "Systems and Methods for Cognitive Inferencing for Large Language Models": the cognitive-inferencing units, confidence-factor scoring, and Socratic falsification methods disclosed above.
 
 ---
 

@@ -48,7 +48,7 @@
   </div>
 
   <div class="audit"><span class="lbl">AUDIT LAYER</span>
-    <p>Every interaction emits an immutable, cryptographically hash-anchored record of the reasoning path and the sources used, so each answer is reproducible and reviewable after the fact.</p></div>
+    <p>Every answer is written to a ledger row carrying a SHA-512 hash of the response, with the identifiers of the evidence passages where the answer path supplies them; answers with a structured claim record are also committed to an append-only Merkle tree.</p></div>
 
   <div class="tier"><span class="lbl">COMPUTE TIER (set by gravity)</span>
     <div style="flex:1"><div class="bar"></div>

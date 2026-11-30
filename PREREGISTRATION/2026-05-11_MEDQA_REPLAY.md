@@ -36,3 +36,5 @@ This pre-registration commits — before the retest is run — the hypotheses, m
 ## Disclosure rules
 
 If H3 is overturned, the original 2026-05-04 wording is retracted publicly with the corrected number. If H4 fails (Asha ≈ Opus on accuracy), we reframe the YC/marketing claim from "Asha beats Opus" to "Asha matches Opus on accuracy at a fraction of the cost" — which is the honest Pareto framing.
+
+Note added 30 November 2026: the text above is left as committed. The author line names an internal review role; DNAi wrote this pre-registration. The references to a "YC submission" and a "YC/marketing claim" refer to an earlier internal claim; read them as any external mention. The scripts and results named under `bench-public/medqa-2026-05-04/` are in this repository's `medqa-2026-05-04/` folder.
