@@ -88,7 +88,7 @@
     {
       "id": "client-assessment",
       "name": "Client Assessment",
-      "description": "Analyze client progress data — body stats, workout logs, personal records — and generate actionable coaching insights.",
+      "description": "Analyze client progress data: body stats, workout logs, personal records, and generate actionable coaching insights.",
       "tags": [
         "coaching",
         "assessment",
@@ -143,7 +143,7 @@
     "provenanceInResponses": true,
     "fiduciaryContractHash": "7c543cd90234ae9c",
     "authorityLevel": 0.85,
-    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + Merkle audit)",
+    "evidenceGrounding": "CIU-grounded (retrieval + CIVERA verification + SHA-512 answer ledger)",
     "hallucinationMitigation": "pre-generation (CIVERA) + post-generation (entity verification)"
   }
 }

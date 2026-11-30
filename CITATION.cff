@@ -5,10 +5,10 @@ type: dataset
 authors:
   - family-names: Singh
     given-names: Deepan
-    affiliation: DNAi Systems
+    affiliation: DNAi Systems Co.
   - family-names: Anand
     given-names: Paridhi
-    affiliation: DNAi Systems
+    affiliation: DNAi Systems Co.
 repository-code: "https://github.com/EndlessRay/asha-benchmarks"
 url: "https://dnai.systems/benchmarks"
 date-released: 2026-10-12

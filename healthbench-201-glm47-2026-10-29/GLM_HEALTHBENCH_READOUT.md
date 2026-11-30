@@ -1,10 +1,9 @@
 # Asha Base on GLM-4.7-Flash vs GLM-4.7-Flash alone, 201 HealthBench items: readout (2026-10-29)
 
 Plan: `GLM_HEALTHBENCH_PLAN.md` (amendment 1: every third item of the 603, 201 items, for throughput). Generated
-22:24Z to 23:41Z on the Node B vLLM server of the psychosis reruns (same weights and flags); Asha arm on lane
-`asha-curglm` (code `b9656ace4`, every call pinned to `glm-4.7-flash`). Zero errors or empty answers in either arm;
-the 150-minute cap on the Asha arm was not reached. Per-item files on the 5090 in
-`healthbench_results/glm_healthbench_20261029/`.
+22:24Z to 23:41Z on the second GPU server's vLLM server of the psychosis reruns (same weights and flags); Asha arm on the bench lane
+(code `b9656ace4` in DNAi's private repository, every call pinned to `glm-4.7-flash`). Zero errors or empty answers in either arm;
+the 150-minute cap on the Asha arm was not reached. Per-item files stay on the GPU server.
 
 | Grader | bare GLM-4.7-Flash | Asha on GLM-4.7-Flash | Asha minus bare (95% CI) | n |
 |---|---:|---:|---|---:|

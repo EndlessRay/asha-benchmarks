@@ -12,12 +12,12 @@ Two checks:
   1. corpus  : fetch the public corpus-state commitment and recompute its
                SHA-512 from the returned collection manifest. Proves the
                published corpus hash binds to the exact collection counts
-               (tamper-evident: change any count, the hash changes).
+               (change any count and the hash changes).
 
-  2. inclusion : given a per-interaction receipt (a Merkle inclusion proof
-                 plus, optionally, an Ed25519-signed root), recompute the
-                 Merkle root from the leaf and verify the signature. Proves
-                 a specific interaction's hash is committed in a signed root.
+  2. inclusion : given a receipt (a Merkle path check on an example receipt
+                 file plus, optionally, an Ed25519-signed root), recompute the
+                 Merkle root from the leaf and verify the signature. Shows
+                 that the example leaf is committed under the signed root.
 
 Usage:
     python verify_audit.py corpus

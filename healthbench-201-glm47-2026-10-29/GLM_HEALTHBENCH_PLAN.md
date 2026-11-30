@@ -36,3 +36,5 @@ reported.
 Asha's raw lift on GLM exceeds its lift on Claude Sonnet 5.5, because the architecture's measured lift has been
 largest where the backbone is weakest (psychosis-bench; HealthBench Hard). No numeric prediction is made for
 the length-adjusted lift, since Asha's answers run about twice as long as bare answers.
+
+Note added 30 November 2026: the text above is left as committed before generation. The internal host, container and lane names in it stand for the GPU server, the second GPU server, the bench lane and a frozen copy of the Asha server; they are internal labels with no meaning outside DNAi. Commit ids and file paths cited above are in DNAi's private repository and do not resolve here.

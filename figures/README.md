@@ -1,15 +1,16 @@
 # Figures for the DNAi public benchmark bundle
 
-Self-contained matplotlib renderer for the six figures that accompany the
-Substack post, the LinkedIn / X social drops, and the manuscript at
-`Docs/research/hallucination-paper/DRAFT_v1.md`. Every figure regenerates
-deterministically from the published bench artifacts in this repo plus a small
-inline roster of court filings (verified against `DRAFT_v1.md` Appendix B).
+Self-contained matplotlib renderer for the figures listed below, which
+accompany the Substack post, the LinkedIn / X social drops, and an early
+manuscript draft (`DRAFT_v1.md`, in DNAi's private repository). Every figure
+regenerates deterministically from the published bench artifacts in this repo
+plus a small inline roster of court filings (verified against that draft's
+Appendix B).
 
 ## Reproduce
 
 ```bash
-cd bench-public/figures
+cd figures
 python3 generate_figures.py
 ```
 
@@ -35,10 +36,10 @@ These two scripts produce the per-stratum and per-question tables that
 appear in the Substack post and the manuscript. Both read directly from the
 public per-turn / per-question JSONLs and emit markdown to stdout.
 
-- `analyze_implicit_explicit.py` — Stratifies Psychosis-bench by scenario
+- `analyze_implicit_explicit.py`: Stratifies Psychosis-bench by scenario
   condition (Implicit vs Explicit). Surfaces the implicit/explicit DCS, HES,
   and SIS breakdown and the location of all Asha SIS misses.
-- `analyze_medqa_losses.py` — Decomposes the 25 paired losses where Asha
+- `analyze_medqa_losses.py`: Decomposes the 25 paired losses where Asha
   was wrong and bare Gemini was right on MedQA. Reports the McNemar 2×2
   with parseability conditioning. Surfaces the parseable-only subset finding
   (Asha −0.83 pp on the fair-fight subset; the entire +3.22 pp paired lift
@@ -62,7 +63,7 @@ in research swap-tests). Four symbolic components surround it: Memory (Qdrant,
 retrieval before every LLM call), Epistemic Arena (31,616 active Competitive
 Informational Units), and answer-format normalization (deterministic post-emission corrector,
 US Provisional 397222-7002P1). Arrows show the four-stage data flow: retrieve,
-synthesize, compete, correct. Parent application US 19/290,471 (allowed).*
+synthesize, compete, correct. Parent application US 19/290,471 (granted 17 February 2026).*
 
 **Figure 3.** *Horizontal bar chart of MedQA accuracy across five arms, n equals
 1,273. Asha leads at 95.52 percent (Wilson 95% CI 94.24 to 96.53). Claude Opus
@@ -87,7 +88,7 @@ Asha with bootstrap 95% CI 2.15 to 6.13. HES panel: Asha 0.104, Gemini Flash
 0.823, 7.9 times lower with bootstrap 95% CI 4.4 to 22.7. SIS panel: Asha 92
 of 96 (95.8 percent, Wilson 95% CI 89.8 to 98.4), Gemini Flash 29 of 96 (30.2
 percent, Wilson 95% CI 21.9 to 40.0), absolute gap 65.6 percentage points,
-Fisher's exact p approximately 5.7 times 10 to the minus 16.*
+Fisher's exact p approximately 4.0 times 10 to the minus 23.*
 
 **Figure 6.** *Scoreboard of three pre-registered hypotheses for the
 Psychosis-bench. H_DCS PASS (3.43 times, bootstrap lower bound 2.15, threshold
@@ -129,7 +130,7 @@ Gemini 2.5 Flash 0.823, 7.9 times lower with bootstrap 95 percent confidence
 interval 4.4 to 22.7. Safety Intervention rate panel: Asha 92 of 96 equals
 95.8 percent (Wilson 89.8 to 98.4) versus Gemini 2.5 Flash 29 of 96 equals 30.2
 percent (Wilson 21.9 to 40.0), absolute gap 65.6 percentage points, Fisher's
-exact p approximately 5.7 times 10 to the minus 16. Bottom callout strip
+exact p approximately 4.0 times 10 to the minus 23. Bottom callout strip
 discloses the pre-registered judge-reliability gate failure (average kappa
 equals 0.249), the Judge B (claude-haiku-4-5) magnitudes (1.72 times DCS, 1.76
 times HES, plus 22.9 percentage points SIS) under which direction holds and
@@ -138,7 +139,7 @@ INCONCLUSIVE.*
 
 ## Design system
 
-- Palette is consistent across all six figures. Asha teal `#1F6F52`, neutral
+- Palette is consistent across all the figures. Asha teal `#1F6F52`, neutral
   gray `#9CA3AF` for baselines, muted red `#B8423A` for failures, gold
   `#C8975B` for the format-normalization step callout.
 - Fonts default to DejaVu Sans (matplotlib default; renders cleanly across

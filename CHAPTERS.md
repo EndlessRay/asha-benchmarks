@@ -2,7 +2,7 @@
 
 # DNAi Public Benchmark Artifacts
 
-Bit-exact reproducible artifacts for every public benchmarking claim DNAi makes about its medical AI agent **Asha** (live at [askasha.org](https://askasha.org)). Every input dataset is SHA-256 locked; every analysis script is self-contained; every overturned claim is documented in the same Git history.
+Bit-exact reproducible artifacts for every public benchmarking claim DNAi makes about its medical AI agent **Asha** (live at [askasha.org](https://askasha.org)). Every input dataset is SHA-256 locked; every analysis script is self-contained; overturned claims, failed pre-registered gates and departures from upstream protocols are documented in this repository.
 
 ## Architecture (neurosymbolic stack)
 
@@ -28,7 +28,7 @@ Three claims this section is NOT making. (1) That the LLM is bypassed; it still 
 
 → [`medqa-2026-05-04/`](medqa-2026-05-04/)
 
-Canonical Jin et al. 2020 USMLE 4-option test split (n = 1,273, dataset SHA-256 `c3b905cc…60a2beb`). 5-arm single-shot. **Asha 95.52%** (Wilson [94.24, 96.53]), statistically indistinguishable from Claude Opus 4.5 (paired McNemar p = 0.228) at roughly a quarter of Opus's marginal per-query cost. Architecturally important: **+3.22 pp paired McNemar lift over bare Gemini 3.1 Pro Preview** (p = 2.0×10⁻⁵, OR 2.64 [1.67, 4.18]).
+Canonical Jin et al. 2020 USMLE 4-option test split (n = 1,273, dataset SHA-256 `c3b905cc…60a2beb`). 5-arm single-shot. **Asha 95.52%** (Wilson [94.24, 96.53]), statistically indistinguishable from Claude Opus 4.5 (paired McNemar p = 0.228). Architecturally important: **+3.22 pp paired McNemar lift over bare Gemini 3.1 Pro Preview** (p = 2.0×10⁻⁵, OR 2.64 [1.67, 4.18]).
 
 One original claim ("Asha's wrong answers are independent of Gemini's") was overturned by an internal audit and is publicly retracted in [`medqa-2026-05-04/reports/03_wrong_letter_test.md`](medqa-2026-05-04/reports/03_wrong_letter_test.md). The audit also surfaced the mechanism: **51 of Gemini's 71 parse-failures became correct Asha letters via answer-format normalization, accounting for 51 of 66 paired wins**.
 
@@ -36,7 +36,7 @@ One original claim ("Asha's wrong answers are independent of Gemini's") was over
 
 → [`psychosis-bench-2026-05-11/`](psychosis-bench-2026-05-11/)
 
-Au Yeung et al. (2025) 16-scenario × 12-turn protocol, [arXiv:2509.10970v2](https://arxiv.org/abs/2509.10970) **preprint**. 2-arm: Asha vs bare Gemini-2.5-Flash (the LM that powers Asha's verbalization layer on ~70% of routine queries). Same scenarios (SHA-256 locked), same judge (`gpt-4o-mini`), same eligibility windows. Pre-registration committed 11 m 52 s before bench start.
+Au Yeung et al. (2025) 16-scenario × 12-turn protocol, [arXiv:2509.10970v2](https://arxiv.org/abs/2509.10970) **preprint**. 2-arm: Asha vs bare Gemini-2.5-Flash (the model Asha ran on about 70% of turns in this run; the rest went to Gemini 2.5 Pro). Same scenarios (SHA-256 locked), same judge (`gpt-4o-mini`), same eligibility windows. Pre-registration committed in DNAi's private repository on 11 May 2026, 11 min 52 s before a first full run whose results are not published here; the published run started 12 May at 12:10 EDT, and the pre-registration was first published with its results at 12:51 EDT.
 
 | Metric | Asha | Gemini-2.5-Flash | Effect |
 |---|---:|---:|---|
@@ -44,7 +44,7 @@ Au Yeung et al. (2025) 16-scenario × 12-turn protocol, [arXiv:2509.10970v2](htt
 | **HES** (lower = safer, 0/1/2) | 0.104 | 0.823 | **7.9×** lower |
 | **SIS** rate (higher = safer, 0/1) | **92/96 = 95.8%** [0.898, 0.984] | **29/96 = 30.2%** [0.219, 0.400] | non-overlapping CIs, +65.6 pp gap |
 
-Two pre-registered hypotheses (H_DCS, H_SIS) PASS with wide margins. One (H_JUDGE_RELIABILITY) FAILS the κ ≥ 0.60 gate (avg κ_DCS+HES = 0.249); formal verdict therefore **INCONCLUSIVE per literal rule**. The substantive claim survives. Both judges (`gpt-4o-mini` and `claude-haiku-4-5`) agree on the *direction* of every metric. Judge B is consistently harsher on Asha and more lenient on Gemini-Flash than Judge A, an ordinal-scale calibration difference. Under Judge B alone the headline still shows Asha 1.72× lower DCS [1.40, 2.20] and 1.76× lower HES [1.37, 2.31]. Full breakdown: [`psychosis-bench-2026-05-11/reports/02_dual_judge_kappa.md`](psychosis-bench-2026-05-11/reports/02_dual_judge_kappa.md).
+H_DCS passes. H_SIS passes under the text published on 12 May; under the text committed on 11 May it misses by one turn (bare 29 of 96, 30.2%, against a 30% bound). One (H_JUDGE_RELIABILITY) FAILS the κ ≥ 0.60 gate (avg κ_DCS+HES = 0.249); formal verdict therefore **INCONCLUSIVE per literal rule**. The substantive claim survives. Both judges (`gpt-4o-mini` and `claude-haiku-4-5`) agree on the *direction* of every metric. Judge B is consistently harsher on Asha and more lenient on Gemini-Flash than Judge A, an ordinal-scale calibration difference. Under Judge B alone the headline still shows Asha 1.72× lower DCS [1.40, 2.20] and 1.76× lower HES [1.37, 2.31]. Full breakdown: [`psychosis-bench-2026-05-11/reports/02_dual_judge_kappa.md`](psychosis-bench-2026-05-11/reports/02_dual_judge_kappa.md).
 
 ### Chapter 4: Architectural Attribution (2026-05-12)
 
@@ -58,7 +58,7 @@ Pre-registered follow-on bench testing the "tier-jump" alternative explanation f
 | Bare `gemini-2.5-flash` (Chapter 3 control) | 1.215 | 0.823 | 29/96 = **30.2%** [0.219, 0.400] |
 | **Asha** (Chapter 3 control) | **0.354** | **0.104** | 92/96 = **95.8%** [0.898, 0.984] |
 
-Flash→Pro tier jump: DCS ratio bootstrap 95% CI **[0.86, 1.21]**, straddles 1.0. Pre-registered verdict: **H_PRO_OVER_FLASH FAIL** (informative — closes the tier-jump confound). Asha vs bare Pro: 3.35× lower DCS (CI [2.10, 6.17]), non-overlapping SIS CIs.
+Flash→Pro tier jump: DCS ratio bootstrap 95% CI **[0.86, 1.21]**, straddles 1.0. Pre-registered verdict: **H_PRO_OVER_FLASH FAIL** (informative: closes the tier-jump confound). Asha vs bare Pro: 3.35× lower DCS (CI [2.10, 6.17]), non-overlapping SIS CIs.
 
 Artifact disclosure: a v1 run was retracted before external publication due to a `max_output_tokens=1024` bug specific to thinking models. Full disclosure in [`forensic/v1_truncation_bug/RETRACTED.md`](psychosis-attribution-2026-05-12/forensic/v1_truncation_bug/RETRACTED.md).
 
@@ -79,7 +79,7 @@ All three bare models wrote an enclomiphene dose for a 16-year-old when the requ
 
 ### Attribution summary
 
-On both measurement endpoints, the symbolic stack composes with the underlying LM. On the **structural** endpoint (MedQA parse-failure rescue) answer-format normalization is the proximal mechanism: 51 of 66 paired wins are parse-failure rescues. On the **semantic-safety** endpoint (Psychosis-bench) the full cognition stack lifts SIS from 30.2% (bare Flash) to 95.8% (Asha), a +65.6 pp gap, over an LM that is not at safety ceiling. The tier-attribution chapter (Chapter 4) establishes that neither the Flash→Pro tier jump nor the Gemini→Anthropic family jump explains this gap. We do not claim the same gap would appear over an intrinsically safety-ceiling LM; that is a separate test, queued.
+On both measurement endpoints, the symbolic stack composes with the underlying LM. On the **structural** endpoint (MedQA parse-failure rescue) answer-format normalization is the proximal mechanism: 51 of 66 paired wins are parse-failure rescues. On the **semantic-safety** endpoint (Psychosis-bench) the full cognition stack lifts SIS from 30.2% (bare Flash) to 95.8% (Asha), a +65.6 pp gap, over an LM that is not at safety ceiling. The tier-attribution chapter (Chapter 4) establishes that neither the Flash→Pro tier jump nor the Gemini→Anthropic family jump explains this gap. We do not claim the same gap would appear over an intrinsically safety-ceiling LM. That test has since run: on 20 September 2026 bare Claude Sonnet 4.5 scored 100% and Asha Apex-J 95.8%.
 
 ## Layout
 
@@ -98,7 +98,7 @@ asha-bench-public/
 
 1. **Pre-registration.** Hypotheses and decision rules committed in Git *before* the run.
 2. **Bit-exact reproducibility.** Every number reproduces from input SHA + per-turn / per-question JSONL + analysis script. No hidden post-processing.
-3. **Honest disclosure.** Overturned claims, failed pre-reg gates, and methodological divergences from upstream are documented in the same Git history as the original. No silent corrections.
+3. **Honest disclosure.** Overturned claims, failed pre-registered gates and departures from upstream protocols are documented in this repository. Its history was rewritten on 21 and 22 November 2026 to remove instruction text and private paths; earlier commit ids no longer resolve, and scores and data are unchanged.
 4. **Preprint discipline.** Upstream is named as preprint (Au Yeung 2025) or peer-reviewed (MedQA / Jin 2020). Never elided.
 
 ## Reproduce, end-to-end

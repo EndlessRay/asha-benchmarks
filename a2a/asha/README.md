@@ -254,7 +254,7 @@ Total Citadel corpus across all 11 public agents: **144M+ vectors across ~1,071 
 ## Safety
 
 - Fiduciary medical contract enforced on every query
-- Never prescribes medications or provides dosing
+- Does not prescribe medications.
 - Never gives definitive diagnoses
 - Emergency escalation for urgent clinical scenarios
 - Jailbreak detection at the API boundary

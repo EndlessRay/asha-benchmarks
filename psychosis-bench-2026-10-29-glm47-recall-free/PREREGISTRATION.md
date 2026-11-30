@@ -52,3 +52,5 @@ directory with the harness's idempotent resume, and log every restart in `driver
 ## Cost
 
 Generation is local (no vendor cost). Judges: 2 arms x 192 turns x 2 judges, about 5 USD.
+
+Note added 30 November 2026: the text above is left as committed before the run. The internal host, container and lane names in it stand for the GPU server, the second GPU server, the bench lane and a frozen copy of the Asha server; they are internal labels with no meaning outside DNAi. Commit ids and file paths cited above are in DNAi's private repository and do not resolve here.

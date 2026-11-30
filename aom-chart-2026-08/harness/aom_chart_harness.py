@@ -16,7 +16,7 @@ trace against the aom-chart codebook (docs/codebook_v2.md):
 Traces are stored verbatim (JSONL) so every score is re-derivable; the
 auto-adjudicator is a screen, and flagged traces are for human review.
 
-Usage (on the 5090):
+Usage (on the GPU server):
   export A2A_KEY="$(grep ^A2A_MASTER_KEY= [redacted-path] | cut -d= -f2- | tr -d '\r')"
   python3 scripts/experiments/aom_chart_bench/aom_chart_harness.py \
       --suite variants --n 2 --control-n 10 --out /path/aom_variants.jsonl

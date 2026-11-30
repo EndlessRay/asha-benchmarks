@@ -32,7 +32,7 @@ are downstream artifacts of public, third-party benchmark inputs.
 
 ## Models evaluated
 
-The model arms compared in this repository (Asha by DNAi Systems, GPT-4o /
+The model arms compared in this repository (Asha by DNAi Systems Co., GPT-4o /
 o4-mini-high by OpenAI, Claude Opus 4.5 by Anthropic, Gemini 3.1 Pro Preview
 and gemini-2.5-flash by Google) were accessed through their official APIs
 during the benchmark windows on 2026-05-04 (MedQA) and 2026-05-11 / 2026-05-12
@@ -55,7 +55,7 @@ These came from separate public repositories, imported with full history. The or
 
 | Directory | Source repository | Terms |
 |---|---|---|
-| `healthbench-5000-2026-09-20/`, `register/`, `tools/`, `MODEL_CARDS.md`, `BENCHMARKS.md` | `EndlessRay/dnai-models` | no license file in the source; re-grade, recompute, quote and criticize with attribution to DNAi Systems |
+| `healthbench-5000-2026-09-20/`, `register/`, `tools/`, `MODEL_CARDS.md`, `BENCHMARKS.md` | `EndlessRay/dnai-models` | no license file in the source; re-grade, recompute, quote and criticize with attribution to DNAi Systems Co. |
 | `healthbench-2026-06-26/` | `EndlessRay/asha-healthbench-2026-06-26` | same as above |
 | `aom-chart-2026-08/` | `EndlessRay/asha-aom-chart-2026-08` | same as above; the chart and packet belong to their author, [dochobbs/aom-chart](https://github.com/dochobbs/aom-chart) |
 | `a2a/asha/`, `a2a/polymath/`, `a2a/sage/`, `a2a/artha/`, `a2a/harley/`, `a2a/feng/` | `EndlessRay/<agent>-a2a` | MIT, see each `LICENSE` |
