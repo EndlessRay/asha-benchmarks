@@ -18,7 +18,7 @@ cites.
 
 ![HealthBench in depth: the standard 5,000 set and how the architecture compounds on Hard](figures/healthbench_in_depth.png)
 
-The full standard set (Asha Mid three-model merge 60.6%, Asha Base 44.1%, prior
+The full standard set (three-model merge with drafts written without retrieval, 60.6%, Asha Base 44.1%, prior
 bare-ensemble ceiling 66.4%) and the Hard paired ladder (apex 44.8%, all gpt-4.1
 graded, as first graded; re-graded with the reference rendering on 31 Oct 2026:
 Apex 51.4, Mid 41.8 on 898 scored, Base 29.9 on 995 scored). Slide source: `figures/healthbench_in_depth.html`.
@@ -62,7 +62,7 @@ pipeline/        runners, the official grader, paired-analysis, recovery tool,
 | Pipeline | Configuration | Score | n |
 |---|---|---:|---:|
 | P2 | Asha Base (single retrieval-grounded pass) | 44.1% | 5,000 |
-| P5 | Asha Mid (three-model merge) | **60.6% ± 0.9%** | 5,000 |
+| P5 | three-model merge, drafts without retrieval (does not measure the served Mid tier) | **60.6% ± 0.9%** | 5,000 |
 | P3 | bare-ensemble research ceiling (prior snapshots) | 66.4% ± 0.4% | 4,996 |
 
 **HealthBench Hard (1,000), gpt-4.1 grader**
@@ -103,7 +103,7 @@ request, the Professional section reports aggregate scores only, not the example
 GPT-5, retrieval OFF, off-BAA, offline batch) on June model snapshots, not a
 production tier.** Its per-question completions were lost and the scores were
 recovered from the grader log and validated to the headline. The reproducible
-three-model-merge figure (Asha Mid) on current snapshots is **60.6%**. The
+three-model-merge figure (drafts written without retrieval, so it does not measure the served Mid tier) on current snapshots is **60.6%**. The
 production system on AskAsha.org is a proprietary gravity-routed cascade of three
 tiers, Asha Base (one retrieval-grounded pass), Asha Mid (a three-model merge),
 and Asha Apex (a multi-expert ensemble with a domain-specialist composer), with

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify the L1 decontamination audit signature on the 2026-05-04 MedQA run.
 
-The Citadel benchmark harness `tests/benchmarks/medqa_8arm.py` excludes the
+DNAi's private benchmark harness excludes the
 private `medqa_usmle` Qdrant collection from KIL retrieval on every query.
 This is threaded through `set_kil_exclude_collections()` into the KIL service,
 and the resulting exclude list is echoed back to the caller in each response's

@@ -71,7 +71,7 @@ The +3.22 pp paired lift is bit-exact reproducible from the raw response data. R
 | McNemar exact two-sided | **p = 0.228** |
 | Odds ratio (b/c) | 1.38, 95% CI [0.86, 2.22] |
 
-**Verdict**: at α=0.05, Asha and Claude Opus 4.5 are **statistically indistinguishable on MedQA accuracy**. The Pareto claim is about cost: Asha matches Opus on accuracy at roughly a quarter of the marginal inference cost, *not* about superiority of accuracy.
+**Verdict**: at α=0.05, Asha and Claude Opus 4.5 are **statistically indistinguishable on MedQA accuracy**. The claim is parity of accuracy with Claude Opus 4.5. Cost was estimated and never measured, so no cost comparison is claimed.
 
 ## Wrong-letter independence: overturned; see `reports/03_wrong_letter_test.md`
 
@@ -96,7 +96,7 @@ Asha's verbalization layer is gravity-routed Vertex Gemini. From the per-questio
 
 Estimated marginal Vertex spend, blended at the measured 70/30 mix and using public Vertex Gemini 3.1 Pro / 3 Flash Preview list prices with the implicit-context-cache discount on Asha's stable system prefix: **≈ $0.014 / query**. This is an *estimate*; the precise cost depends on Vertex billing cycles and cache hit rates, both of which vary day-to-day. For Opus 4.5 we used the Anthropic list price × measured input/output token volume on this run.
 
-Pareto: Asha matches Opus 4.5's accuracy (statistically indistinguishable) at roughly a quarter of the marginal inference cost.
+Asha matches Opus 4.5's accuracy (statistically indistinguishable). The cost figure above is an estimate; no cost comparison is claimed.
 
 ## How to reproduce every number above
 
